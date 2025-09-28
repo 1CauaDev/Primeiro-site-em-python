@@ -29,9 +29,22 @@ def registro():
 @app.route('/usuario/<nome_usuario>')
 def usuario(nome_usuario):
     return render_template('usuario.html',nome_usuario=nome_usuario)
-@app.route('/cadastro')
+@app.route('/cadastro', methods=['GET','POST'])
 def cadastro():
-    return render_template("cadastro.html")
+    if request.method == 'GET':
+        return render_template("cadastro.html")
+    if request.method == 'POST':
+    
+        dados = request.get_json()
+        usuario = dados.get('usuario')
+        email = dados.get('email')
+        senha=dados.get('senha')    
+        confirmar_senha = dados.get('confirmar_senha')
+
+    if senha != confirmar_senha:
+        return jsonify({'status': 'erro', 'mensagem': 'As senhas não coincidem'}), 400
+
+    return jsonify({'status': 'sucesso', 'mensagem': f'Usuário {usuario} cadastrado com sucesso!'}), 200
 
 if __name__ == '__main__':
     app.run(debug=True)

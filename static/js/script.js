@@ -22,3 +22,43 @@ document.getElementById('login-form').addEventListener('submit', function(e){
     })
     .catch(err => console.error(err));
 });
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('cadastro-form');
+
+    form.addEventListener('submit',function(Event) {
+        Event.preventDefault();
+        
+        const usuario = document.getElementById('usuario').value;
+        const email = document.getElementById('email').value;
+        const senha = document.getElementById('senha').value;
+        const confirmarsenha = document.getElementById('confirmar_senha').value;
+
+        const dados = {
+            usuario:usuario,
+            email:email,
+            senha:senha,
+            confirmar_senha:confirmarsenha,
+        };
+
+        fetch('/cadastro',{
+            method:'POST',
+            headers:{
+                'Content-Type':'application/json'
+        },
+        body:JSON.stringify(dados)
+        })
+        .then(Response => Response.json())
+        .then(data => {
+            const resultadoDiv = document.getElementById('resultado');
+            resultadoDiv.textContent = data.mensagem || 'cadastro realiado com sucesso !';
+            resultadoDiv.style.color = 'green';
+        })
+        .catch(erro => {
+            console.error('Erro:',error);
+            const resultadoDiv = document.getElementById('resultado');
+            resultadoDiv.textContent = 'Erro ao realizar o cadastro'
+            resultadoDiv.style.color = 'red'
+        });
+    });
+
+});
